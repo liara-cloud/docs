@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import Link from "next/link";
 import PlatformIcon from "@/components/Common/icons";
 import Section from "@/components/Common/section";
+import McpSection from "@/components/McpSection";
 import Head from "next/head";
 import {
   GoContainer,
@@ -494,6 +495,7 @@ export default function Home() {
             )}
           </div>
         </Section>
+        <McpSection />
         <Section id="home-products" title={"محصولات لیارا"}>
           <div className="grid md:grid-cols-3 gap-4">
             {BEST_PRODUCTS.map(item =>
