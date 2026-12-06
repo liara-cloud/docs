@@ -84,7 +84,7 @@ $baseUrl = '<baseUrl>';
 $model = '<model_name>'; 
 
 // Create the OpenAI client
-$client = OpenAI::factory()
+$client = \OpenAI::factory()
     ->withApiKey($yourApiKey)
     ->withBaseUri($baseUrl)
     ->make();
@@ -132,7 +132,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-### NET.
+### .NET
 
 در ابتدا، برای استفاده از مدل هوش مصنوعی مدنظر خود در dotNET (CSharp)، باید پکیج مورد نیاز را با اجرای دستور زیر، نصب کنید:
 
@@ -160,7 +160,7 @@ class Program
             Endpoint = new Uri(baseUrl)
         };
 
-        ChatClient client = new ChatClient(model: "<model_name>", credential: new ApiKeyCredential(apiKey), options: options);
+        ChatClient client = new(model: "<model_name>", credential: new ApiKeyCredential(apiKey), options: options);
 
         ChatCompletion completion = client.CompleteChat("Hello!");
 
@@ -180,7 +180,7 @@ go get package github.com/openai/openai-go/option
 
 سپس، می‌توانید مانند قطعه کد زیر، به مدل هوش مصنوعی خود متصل شوید:
 
-```go
+```bash
 package main
 
 import (
@@ -257,11 +257,14 @@ const { text } = await generateText({
 });
 
 console.log('Generated Text:', text);
+
 ```
 
-در قطعه کد‌های فوق، به‌جای `<baseUrl>`، آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `<LIARA_API_TOKEN>`، کلید API خود را وارد کنید. همچنین، به‌جای `<model_name>`، نام یکی از مدل‌های فوق را قرار دهید.
+در قطعه کد‌های فوق، به‌جای `<baseUrl>`، آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `<LIARA_API_TOKEN>`، کلید API خود را وارد کنید. همچنین، به‌جای `<model_name>`, نام یکی از مدل‌های فوق را قرار دهید.
 
 ## پارامترهای قابل تنظیم
+
+### OpenAI SDK
 
 در OpenAI SDK، شما می‌توانید پارامترهای زیر را تنظیم کنید.
 
@@ -331,7 +334,7 @@ response = client.chat.completions.create(
 print(response)
 ```
 
-در قطعه کد‌ فوق، به‌جای `<baseUrl>`, آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `<LIARA_API_TOKEN>`, کلید API خود را وارد کنید. همچنین، به‌جای `<model_name>`, نام یکی از مدل‌های فوق را قرار دهید.
+در قطعه کد‌ فوق، به‌جای `<baseUrl>`, آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `<LIARA_API_TOKEN>`, کلید API خود را وارد کنید. همچنین، به‌جای `<model_name>`، نام یکی از مدل‌های فوق را قرار دهید.
 
 ## اتصال به مدل های تبدیل متن به گفتار (TTS)
 
@@ -569,6 +572,7 @@ func main() {
 `TTS_VOICE` یک پارامتر در مدل‌های TTS است که مشخص می‌کند مدل هوش مصنوعی با چه صدای از پیش تعریف‌شده‌ای متن را به گفتار تبدیل کند. هر Voice یک پروفایل صوتی مستقل است که ویژگی‌هایی مثل جنسیت صدا، لحن (Tone)، سرعت، حس بیان (Emotion)، لهجه و سبک صحبت کردن را تعیین می‌کند.
 
 در حال حاضر، می‌توانید مقدار متغیر `TTS_VOICE`  را برای مدل‌های مذکور، با مقادیر زیر پر کنید (بعد از `#` ‌یک‌سری توضیحات راجع به هر Voice قرار گرفته است).
+
 
 ```bash
 TTS_VOICE=eve          # Energetic and upbeat - British accent
@@ -935,6 +939,647 @@ func main() {
 > پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/ai-stt-examples/tree/go) قابل مشاهده و استفاده است.
 
 در قطعه کدهای فوق، به‌جای `BASE_URL`، آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `LIARA_API_KEY`، کلید API خود را وارد کنید. همچنین، به‌جای `STT_MODEL_NAME`، نام مدل STT و به‌جای `AUDIO_FILE`، نام یا مسیر فایل صوتی موردنظر برای تبدیل گفتار به متن را قرار دهید.
+
+## اتصال به مدل های تولید ویدیو
+
+برای کار با مدل‌های تولید ویدیو، می‌توانید از ماژول `openai` استفاده کنید. در ادامه، مثال‌های استفاده از مدل‌های تولید ویدیو آمده است: 
+
+### JavaScript
+
+```js
+require('dotenv').config();
+
+const OpenAI = require('openai');
+const { writeFile } = require('fs/promises');
+
+const openai = new OpenAI({
+    baseURL: process.env.BASE_URL,
+    apiKey: process.env.LIARA_API_KEY,
+    timeout: 660000,
+    maxRetries: 0,
+});
+
+async function main() {
+    const result = await openai.post('/videos', {
+        body: {
+            model: process.env.VIDEO_MODEL_NAME,
+            prompt: 'A cat walking on a beach at sunset',
+        },
+    });
+
+    console.log('Generation result:', result);
+    console.log('Total cost (Toman):', result.usage?.total_cost_toman);
+
+    if (!result.liara_video_url) {
+        throw new Error('Video URL not found in the response.');
+    }
+
+    const videoURL = new URL(
+        result.liara_video_url,
+        new URL(process.env.BASE_URL).origin
+    );
+
+    if (videoURL.origin !== new URL(process.env.BASE_URL).origin) {
+        throw new Error('Unexpected video download origin.');
+    }
+
+    const video = await openai.get(videoURL.href).asResponse();
+
+    await writeFile(
+        'output.mp4',
+        Buffer.from(await video.arrayBuffer())
+    );
+
+    console.log('Video saved successfully: output.mp4');
+}
+
+main().catch((error) => {
+    console.error('Error:', error.message);
+    process.exitCode = 1;
+});
+```
+
+> پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/video-generation-models-examples/tree/nodejs) قابل مشاهده و استفاده است.
+
+### PHP
+
+```php
+<?php
+
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Dotenv\Dotenv;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
+use OpenAI\Transporters\HttpTransporter;
+use OpenAI\ValueObjects\ApiKey;
+use OpenAI\ValueObjects\Transporter\BaseUri;
+use OpenAI\ValueObjects\Transporter\Headers;
+use OpenAI\ValueObjects\Transporter\Payload;
+use OpenAI\ValueObjects\Transporter\QueryParams;
+
+set_time_limit(0);
+
+try {
+    $dotenv = Dotenv::createImmutable(__DIR__);
+    $dotenv->load();
+
+    $dotenv->required([
+        'BASE_URL',
+        'LIARA_API_KEY',
+        'VIDEO_MODEL_NAME'
+    ])->notEmpty();
+
+    $baseURL = rtrim($_ENV['BASE_URL'], '/');
+    $apiKey = $_ENV['LIARA_API_KEY'];
+    $model = $_ENV['VIDEO_MODEL_NAME'];
+
+    $httpClient = new Client([
+        'timeout' => 660,
+        'connect_timeout' => 30,
+        'allow_redirects' => false,
+        'http_errors' => true
+    ]);
+
+    $headers = Headers::withAuthorization(
+        ApiKey::from($apiKey)
+    );
+
+    $openai = new HttpTransporter(
+        $httpClient,
+        BaseUri::from($baseURL),
+        $headers,
+        QueryParams::create(),
+        fn ($request) => $httpClient->send(
+            $request,
+            ['stream' => true]
+        )
+    );
+
+    $response = $openai->requestObject(
+        Payload::create('videos', [
+            'model' => $model,
+            'prompt' => 'a man dancing in the rain, cinematic lighting',
+        ])
+    );
+
+    $result = $response->data();
+
+    echo json_encode(
+        $result,
+        JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES
+    ) . PHP_EOL;
+
+    echo 'Cost (Toman): ' .
+        ($result['usage']['total_cost_toman'] ?? 'Unknown') .
+        PHP_EOL;
+
+    if (empty($result['liara_video_url'])) {
+        throw new RuntimeException('Video URL not found.');
+    }
+
+    $baseUri = new Uri($baseURL);
+
+    $origin = $baseUri
+        ->withPath('')
+        ->withQuery('')
+        ->withFragment('');
+
+    $videoURL = UriResolver::resolve(
+        $origin->withPath('/'),
+        new Uri($result['liara_video_url'])
+    );
+
+    if (
+        $videoURL->getScheme() !== $origin->getScheme() ||
+        $videoURL->getHost() !== $origin->getHost() ||
+        $videoURL->getPort() !== $origin->getPort() ||
+        $videoURL->getUserInfo() !== ''
+    ) {
+        throw new RuntimeException('Unexpected download origin.');
+    }
+
+    $downloadClient = new HttpTransporter(
+        $httpClient,
+        BaseUri::from((string) $origin),
+        $headers,
+        QueryParams::create(),
+        fn ($request) => $httpClient->send(
+            $request,
+            ['stream' => true]
+        )
+    );
+
+    $resource = ltrim($videoURL->getPath(), '/');
+
+    if ($videoURL->getQuery() !== '') {
+        $resource .= '?' . $videoURL->getQuery();
+    }
+
+    $video = $downloadClient->requestStream(
+        Payload::list($resource)
+    );
+
+    if ($video->getStatusCode() !== 200) {
+        throw new RuntimeException('Video download failed.');
+    }
+
+    $body = $video->getBody();
+    $tempPath = __DIR__ . '/output.mp4.part';
+    $outputPath = __DIR__ . '/output.mp4';
+
+    try {
+        $file = fopen($tempPath, 'wb');
+
+        if ($file === false) {
+            throw new RuntimeException('Cannot open output file.');
+        }
+
+        try {
+            while (!$body->eof()) {
+                $chunk = $body->read(8192);
+
+                if (fwrite($file, $chunk) !== strlen($chunk)) {
+                    throw new RuntimeException('Cannot write video.');
+                }
+            }
+        } finally {
+            fclose($file);
+        }
+
+        if (!rename($tempPath, $outputPath)) {
+            throw new RuntimeException('Cannot save video.');
+        }
+    } finally {
+        $body->close();
+
+        if (is_file($tempPath)) {
+            unlink($tempPath);
+        }
+    }
+
+    echo 'Video saved: output.mp4' . PHP_EOL;
+
+} catch (Throwable $error) {
+    fwrite(STDERR, 'Error: ' . $error->getMessage() . PHP_EOL);
+    exit(1);
+}
+```
+
+> پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/video-generation-models-examples/tree/php) قابل مشاهده و استفاده است.
+
+### Python
+
+```py
+import os
+import json
+
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from dotenv import load_dotenv
+from openai import OpenAI, DefaultHttpxClient
+
+load_dotenv()
+
+client = OpenAI(
+    base_url=os.environ["BASE_URL"],
+    api_key=os.environ["LIARA_API_KEY"],
+    timeout=660.0,
+    max_retries=0,
+    http_client=DefaultHttpxClient(
+        follow_redirects=False
+    ),
+)
+
+
+def main():
+    result = client.post(
+        "/videos",
+        cast_to=dict,
+        body={
+            "model": os.environ["VIDEO_MODEL_NAME"],
+            "prompt": "A cat fighting a dog on stage",
+        },
+    )
+
+    print(json.dumps(result, indent=4))
+
+    print(
+        "Cost (Toman):",
+        (result.get("usage") or {}).get("total_cost_toman")
+    )
+
+    video_path = result.get("liara_video_url")
+
+    if not video_path:
+        raise RuntimeError("Video URL not found.")
+
+    base = urlsplit(os.environ["BASE_URL"])
+    origin = f"{base.scheme}://{base.netloc}"
+    video_url = urljoin(origin + "/", video_path)
+
+    target = urlsplit(video_url)
+
+    if (
+        target.scheme != base.scheme
+        or target.netloc != base.netloc
+    ):
+        raise RuntimeError("Unexpected video download origin.")
+
+    video = client.get(
+        video_url,
+        cast_to=bytes,
+    )
+
+    Path("output.mp4").write_bytes(video)
+
+    print("Video saved: output.mp4")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print(f"Error: {error}")
+        raise SystemExit(1)
+    finally:
+        client.close()
+```
+
+> پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/video-generation-models-examples.git) قابل مشاهده و استفاده است.
+
+### .NET
+
+```cs
+#pragma warning disable OPENAI001
+
+using OpenAI;
+using OpenAI.Videos;
+using System.ClientModel;
+using System.ClientModel.Primitives;
+using System.Text.Json;
+using System.Net.Http.Headers;
+using dotenv.net;
+
+DotEnv.Load();
+
+try
+{
+    string baseURL = GetEnv("BASE_URL").TrimEnd('/');
+    string apiKey = GetEnv("LIARA_API_KEY");
+    string model = GetEnv("VIDEO_MODEL_NAME");
+
+    OpenAIClient openai = new(
+        new ApiKeyCredential(apiKey),
+        new OpenAIClientOptions
+        {
+            Endpoint = new Uri(baseURL),
+            NetworkTimeout = TimeSpan.FromSeconds(660),
+            RetryPolicy = new ClientRetryPolicy(maxRetries: 0)
+        }
+    );
+
+    VideoClient client = openai.GetVideoClient();
+
+    var payload = new
+    {
+        model = model,
+        prompt = "A cat walking on a beach at sunset"
+    };
+
+    using BinaryContent content = BinaryContent.Create(
+        BinaryData.FromObjectAsJson(payload)
+    );
+
+    ClientResult response = await client.CreateVideoAsync(
+        content,
+        "application/json"
+    );
+
+    BinaryData rawResponse = response.GetRawResponse().Content;
+
+    using JsonDocument document = JsonDocument.Parse(
+        rawResponse.ToString()
+    );
+
+    JsonElement result = document.RootElement;
+
+    Console.WriteLine(JsonSerializer.Serialize(
+        result,
+        new JsonSerializerOptions
+        {
+            WriteIndented = true
+        }
+    ));
+
+    if (
+        result.TryGetProperty("usage", out var usage) &&
+        usage.ValueKind == JsonValueKind.Object &&
+        usage.TryGetProperty("total_cost_toman", out var cost)
+    )
+    {
+        Console.WriteLine($"Cost (Toman): {cost}");
+    }
+
+    if (
+        !result.TryGetProperty("liara_video_url", out var videoPath) ||
+        videoPath.ValueKind != JsonValueKind.String ||
+        string.IsNullOrWhiteSpace(videoPath.GetString())
+    )
+    {
+        throw new Exception("Video URL not found.");
+    }
+
+    Uri origin = new Uri(
+        new Uri(baseURL).GetLeftPart(UriPartial.Authority)
+    );
+
+    Uri videoURL = new Uri(origin, videoPath.GetString()!);
+
+    if (
+        videoURL.Host != origin.Host ||
+        videoURL.Scheme != origin.Scheme ||
+        videoURL.Port != origin.Port ||
+        !string.IsNullOrEmpty(videoURL.UserInfo)
+    )
+    {
+        throw new Exception("Unexpected video download origin.");
+    }
+
+    using var handler = new HttpClientHandler
+    {
+        AllowAutoRedirect = false
+    };
+
+    using var httpClient = new HttpClient(handler)
+    {
+        Timeout = TimeSpan.FromSeconds(660)
+    };
+
+    httpClient.DefaultRequestHeaders.Authorization =
+        new AuthenticationHeaderValue("Bearer", apiKey);
+
+    using var cancellation = new CancellationTokenSource(
+        TimeSpan.FromSeconds(660)
+    );
+
+    using var video = await httpClient.GetAsync(
+        videoURL,
+        HttpCompletionOption.ResponseHeadersRead,
+        cancellation.Token
+    );
+
+    video.EnsureSuccessStatusCode();
+
+    string outputPath = Path.GetFullPath("output.mp4");
+    string tempPath = outputPath + ".part";
+
+    try
+    {
+        await using (var file = File.Create(tempPath))
+        {
+            await video.Content.CopyToAsync(
+                file,
+                cancellation.Token
+            );
+        }
+
+        File.Move(tempPath, outputPath, overwrite: true);
+    }
+    finally
+    {
+        if (File.Exists(tempPath))
+        {
+            File.Delete(tempPath);
+        }
+    }
+
+    Console.WriteLine($"Video saved: {outputPath}");
+}
+catch (Exception error)
+{
+    Console.Error.WriteLine($"Error: {error.Message}");
+    Environment.ExitCode = 1;
+}
+
+static string GetEnv(string name)
+{
+    string? value = Environment.GetEnvironmentVariable(name);
+
+    if (string.IsNullOrWhiteSpace(value))
+    {
+        throw new Exception($"Missing environment variable: {name}");
+    }
+
+    return value;
+}
+```
+
+> پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/video-generation-models-examples/tree/dotnet) قابل مشاهده و استفاده است.
+
+### Go
+
+```bash
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/joho/godotenv"
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+)
+
+func main() {
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("Error loading .env file: ", err)
+	}
+
+	baseURL := getEnv("BASE_URL")
+	apiKey := getEnv("LIARA_API_KEY")
+	model := getEnv("VIDEO_MODEL_NAME")
+
+	base, err := url.Parse(baseURL)
+	if err != nil || base.Scheme != "https" || base.Host == "" || base.User != nil {
+		log.Fatal("Invalid Base URL")
+	}
+
+	httpClient := &http.Client{
+		Timeout: 660 * time.Second,
+		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+
+	client := openai.NewClient(
+		option.WithBaseURL(strings.TrimRight(baseURL, "/")+"/"),
+		option.WithAPIKey(apiKey),
+		option.WithRequestTimeout(660*time.Second),
+		option.WithMaxRetries(0),
+		option.WithHTTPClient(httpClient),
+	)
+
+	prompt := `A cinematic 30-second action sequence in a misty Japanese wetland. An orange tabby cat with a white chest, white paws, and intense green-gold eyes wears a traditional woven straw conical kasa hat and a small katana strapped diagonally across its back with a leather harness. A thin stalk of dry reed hangs from its mouth like a toothpick. Overcast gray sky, dense tall beige reeds, moss-covered rocks, damp earth, light fog, muted earthy palette, filmic grain, shallow depth of field, motion blur on fast movement.
+
+Opening close-up: the cat sits in profile on a mossy rock, hat low over its eyes, looking off to the side. It slowly turns its head to face the camera with a calm, knowing stare.
+
+Cut to a tracking shot as the cat walks then sprints toward camera from behind a large mossy boulder, hat bouncing, tail up, reeds parting.
+
+Two black-clad ninjas in full face-covering outfits appear in the reeds. The cat weaves between them at high speed, sword flashing, kicking up dirt and leaves. Low-angle ground-level shots with heavy motion blur as the cat dashes past.
+
+The cat drops low and sprints through a dense bamboo-like reed tunnel, hat almost covering its face, then bursts out and leaps high into the air, body stretched, sword on its back, spinning against the gray sky.
+
+Mid-air flips and corkscrew jumps through tall swaying reeds. One shot from below as the cat silhouettes against the overcast sky. Another as it twists and lands rolling on the wet grass.
+
+A ninja swings a katana; the cat dodges in mid-air, hat flying slightly off-center. Quick cuts of the cat running, sliding, leaping again.
+
+The cat soars high one last time and lands on the bow of a small dark wooden rowboat floating on a still, misty lake. Ripples spread. Several ninjas leap from the reed bank toward the boat in dramatic slow-motion, swords drawn, bodies mid-jump.
+
+The cat lands in a low, wide stance on the wet wooden planks, front paws planted, staring straight into the camera. Hat slightly tilted. It then walks slowly and confidently forward along the center of the boat toward the lens, sword still on its back, expression unreadable and slightly menacing. Background reeds and fogged water. Distant ninjas splash or fall behind it.
+
+Cinematic camera work throughout: mix of locked-off portraits, low tracking shots, handheld chase energy, dramatic low angles, overhead flips, and a final slow push-in on the cat’s face. Natural overcast lighting, soft fog, wet surfaces, photorealistic fur and fabric texture, 24fps film look, slightly desaturated, epic yet slightly absurd tone. No dialogue, only wind, rustling reeds, splashes, and distant sword sounds.`
+
+	payload := map[string]any{
+		"model":  model,
+		"prompt": prompt,
+	}
+
+	var result map[string]any
+
+	err = client.Post(
+		context.Background(),
+		"videos",
+		payload,
+		&result,
+	)
+	if err != nil {
+		log.Fatal("Video generation failed: ", err)
+	}
+
+	formatted, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println(string(formatted))
+
+	if usage, ok := result["usage"].(map[string]any); ok {
+		fmt.Println("Cost (Toman):", usage["total_cost_toman"])
+	}
+
+	videoPath, ok := result["liara_video_url"].(string)
+	if !ok || videoPath == "" {
+		log.Fatal("Video URL not found.")
+	}
+
+	origin := &url.URL{
+		Scheme: base.Scheme,
+		Host:   base.Host,
+		Path:   "/",
+	}
+
+	videoURL, err := origin.Parse(videoPath)
+	if err != nil {
+		log.Fatal("Invalid video URL: ", err)
+	}
+
+	if videoURL.Scheme != origin.Scheme || videoURL.Host != origin.Host || videoURL.User != nil {
+		log.Fatal("Unexpected video download origin.")
+	}
+
+	var video []byte
+	var response *http.Response
+
+	err = client.Get(
+		context.Background(),
+		videoURL.RequestURI(),
+		nil,
+		&video,
+		option.WithBaseURL(origin.String()),
+		option.WithHeader("Accept", "video/mp4"),
+		option.WithResponseInto(&response),
+	)
+	if err != nil {
+		log.Fatal("Video download failed: ", err)
+	}
+
+	if response == nil || response.StatusCode != http.StatusOK {
+		log.Fatal("Unexpected video download status.")
+	}
+
+	if len(video) == 0 {
+		log.Fatal("Downloaded video is empty.")
+	}
+
+	err = os.WriteFile("output.mp4", video, 0644)
+	if err != nil {
+		log.Fatal("Could not save video: ", err)
+	}
+
+	fmt.Println("Video saved: output.mp4")
+}
+
+func getEnv(name string) string {
+	value := strings.TrimSpace(os.Getenv(name))
+	if value == "" {
+		log.Fatal("Missing environment variable: ", name)
+	}
+	return value
+}
+```
+
+> پروژه کامل قطعه کد فوق در [گیت‌هاب لیارا](https://github.com/liara-cloud/ai-stt-examples/blob/go) قابل مشاهده و استفاده است.
+
+در قطعه کدهای فوق، به‌جای `BASE_URL`، آدرس سرویس هوش مصنوعی خود را قرار دهید و به‌جای `LIARA_API_KEY`، کلید API خود را وارد کنید. همچنین، به‌جای `VIDEO_MODEL_NAME`، نام مدل تولید ویدیوی خود را قرار دهید.
 
 ## all links
 

@@ -19,7 +19,34 @@ COPY . /app/
 RUN npm run build
 
 # 2) Run
-FROM registry2.iran.liara.ir/platforms/static-platform:base
+FROM docker-mirror.liara.ir/nginx:stable as base
 
+WORKDIR /usr/share/nginx/html
+
+COPY lib/* /usr/local/lib/liara/
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY mime.types /etc/nginx/mime.types
+COPY default_liara_nginx.conf /etc/nginx/conf.d/liara_nginx.conf
+COPY index.html /usr/share/nginx/html/
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      curl \
+      git \
+      vim \
+      nano \
+      wget \
+      tzdata \
+    && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists
+
+ENTRYPOINT [ "/usr/local/lib/liara/entrypoint.sh" ]
+
+CMD ["nginx", "-g", "daemon off;"]
+
+FROM base
+
+EXPOSE 80
 COPY liara_nginx.conf /etc/nginx/conf.d
 COPY --from=builder /app/out /usr/share/nginx/html
