@@ -1,0 +1,126 @@
+import Layout from "@/components/Layout";
+import Button from "@/components/Common/button";
+import Section from "@/components/Common/section";
+import Alert from "@/components/Common/alert";
+import Tabs from "@/components/Common/tab";
+import Step from "@/components/Common/step";
+import Card from "@/components/Common/card";
+import Important from "@/components/Common/important";
+import Highlight from "@/components/Common/highlight";
+import Link from "next/link";
+import PlatformIcon from "@/components/Common/icons";
+
+import {
+  GoContainer,
+  GoDatabase,
+  GoRocket,
+  GoServer,
+  GoMail,
+  GoGlobe,
+  GoArrowLeft,
+} from "react-icons/go";
+
+import Head from "next/head";
+
+<Layout>
+<Head>
+<title>مستندات کار با Liara MCP - لیارا</title>
+<meta property="og:title" content="مستندات خدمات رایانش ابری لیارا" />
+<meta property="og:description" content="مستندات مربوط به آشنایی با MCP لیارا و کار با آن"  />
+</Head>
+# MCP لیارا
+<hr className="mb-2" />
+
+<Section id='what-is-mcp' title='MCP چیست؟' />
+
+MCP مخفف Model Context Protocol است؛ 
+یک استاندارد باز که به برنامه‌های هوش مصنوعی نظیر کلاد و کدکس این امکان را می‌دهد که به ابزارها و منابع یک پلتفرم مشخص، دسترسی داشته باشند. 
+به زبان ساده، MCP مثل یک زبان مشترک است که دستیار هوش مصنوعی و برنامه‌های دیگر از آن برای ارتباط با هم استفاده می‌کنند. 
+
+<Section id="what-is-liara-mcp" title="Liara MCP چیست؟" />
+
+Liara MCP یا MCP لیارا، واسطی است بین Agentهای هوش مصنوعی و کنسول لیارا. 
+در واقع، Liara MCP به شما این امکان را می‌دهد تا هوش مصنوعی مدنظرتان دسترسی دقیق و مشخصی به سرویس‌های لیارا 
+داشته باشد. به عنوان مثال، با استفاده از Liara MCP می‌توانید با دستیار هوش مصنوعی خود، کارهای زیر را انجام دهید: 
+
+
+<div className="h-4" />
+
+<ul>
+<li>ساخت برنامه و دیپلوی آن در لیارا و عملیات مرتبط به آن</li>
+<li>ساخت دیتابیس و مدیریت آن</li>
+<li>ساخت سرور مجازی و مدیریت آن</li>
+<li>و ....</li>
+
+</ul>
+
+<div className="h-4" />
+
+
+ <img
+        src="https://media.liara.ir/mcp/mcp-concept.png"
+        alt="liara mcp concept"
+  />  
+
+
+
+
+
+<Section id="how-to-use-liara-mcp" title="چگونه از MCP لیارا استفاده کنیم؟" />
+
+
+در ادامه، نحوه استفاده از MCP لیارا در Agentهای مختلف هوش مصنوعی، قرار گرفته است: 
+
+<div className="h-4" />
+
+<div className="grid md:grid-cols-1 gap-4">
+            {[
+    { alt: 'https://media.liara.ir/logos/ai/openai-light.svg', platform: 'Codex', link: "/references/mcp/codex/" },
+    { alt: 'https://media.liara.ir/logos/ai/grok-x-ai.svg', platform: 'Grok Build', link: "/references/mcp/grok-build/" },
+    
+  ].map(item =>
+              <Link href={item.link}>
+                <Card className="flex cursor-pointer w-full items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-[40px] p-1  bg-[#333] rounded-lg">
+                      <PlatformIcon platform={item.alt} />
+                    </div>
+                    <h4>
+                      {item.platform}
+                    </h4>
+                  </div>
+                  <GoArrowLeft className="ml-1" />
+                </Card>
+              </Link>
+            )}
+          </div>
+
+<br />
+
+
+<Section id='also-read' title='همچنین بخوانید:' />
+<div className="grid md:grid-cols-1 gap-4">
+            {[
+    {
+      text: 'Liara Skills چیست؟',
+      link: '/references/skills/about/',
+    },
+  ].map(item =>
+              <Link href={item.link}>
+                <Card className="flex cursor-pointer w-full items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <h4>
+                      {item.text}
+                    </h4>
+                  </div>
+                  <GoArrowLeft className="ml-1" />
+                </Card>
+              </Link>
+            )}
+          </div>
+
+<br />
+
+
+
+</Layout>

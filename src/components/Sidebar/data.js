@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import { VscMcp } from "react-icons/vsc";
 import {
   GoFileDirectory,
   GoHome,
@@ -174,6 +175,11 @@ export default {
     },
     {
       badge: "ارجاعات"
+    },
+    {
+      title: "Liara MCP",
+      icon: <VscMcp />,
+      link: "/references/mcp/about"
     },
     {
       title: "Liara CLI",
@@ -11954,6 +11960,52 @@ export default {
       {
         title: "دریافت اطلاعات مالی",
         link: "/references/api/billing"
+      },
+    ],
+
+    'mcp': [
+      {
+        badge: (
+          <div className="flex items-center gap-2">
+            <VscMcp />
+          Liara MCP 
+          </div>
+        )
+      },
+      {
+        title: "برگشت به خانه",
+        icon: <GoArrowRight />,
+        link: "/"
+      },
+      {
+        title: "Liara MCP چیست؟",
+        icon: <GoInfo />,
+        link: "/references/mcp/about"
+      },
+      {
+        hr: true
+      },
+      {
+        badge: (
+          <div className="flex items-center gap-2">
+             نحوه اتصال MCP
+          </div>
+        )
+      },
+      {
+        title: "Codex",
+        icon: <IconContainer alt="https://media.liara.ir/logos/ai/openai-light.svg" />,
+        link: "/references/mcp/codex/"
+      },
+      // {
+      //   title: "Claude",
+      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/claude.svg" />,
+      //   link: "/references/mcp/claude/"
+      // },
+      {
+        title: "Grok Build",
+        icon: <IconContainer alt="https://media.liara.ir/logos/ai/grok-x-ai.svg" />,
+        link: "/references/mcp/grok-build/"
       },
     ],
 

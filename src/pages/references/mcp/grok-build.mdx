@@ -1,0 +1,116 @@
+import Layout from "@/components/Layout";
+import Button from "@/components/Common/button";
+import Section from "@/components/Common/section";
+import Alert from "@/components/Common/alert";
+import Tabs from "@/components/Common/tab";
+import Step from "@/components/Common/step";
+import Card from "@/components/Common/card";
+import Important from "@/components/Common/important";
+import Highlight from "@/components/Common/highlight";
+import Link from "next/link";
+import PlatformIcon from "@/components/Common/icons";
+
+import {
+  GoContainer,
+  GoDatabase,
+  GoRocket,
+  GoServer,
+  GoMail,
+  GoGlobe,
+  GoArrowLeft,
+} from "react-icons/go";
+
+import Head from "next/head";
+
+<Layout>
+<Head>
+<title>مستندات اتصال Grok Build به Liara MCD - لیارا</title>
+<meta property="og:title" content="مستندات خدمات رایانش ابری لیارا" />
+<meta property="og:description" content="مستندات مربوط به اتصال Grok Build به Liara MCP"  />
+</Head>
+
+# اتصال Grok Build به Liara MCP
+<hr className="mb-2" />
+
+<video
+    src="https://media.liara.ir/mcp/grok-build/mcp-grok-build.mp4"
+    controls="controls"
+    className="block w-full"
+    width="100%"
+/>
+<div className="h-4" />
+
+برای اتصال Grok Build به Liara MCP، تنها کافیست تا گام‌های زیر را طی کنید:
+
+
+<Step  steps={[
+    {
+        step: "۱",
+        content: (
+            <>
+                <h3>ورود به بخش Open MCPs</h3>   
+                <p>
+                    در Grok Build، از بخش Settings، وارد قسمت Open MCPs شوید.
+                </p>
+            </>
+        )
+    },
+    {
+        step: "۲",
+        content: (
+            <>
+                <h3>اضافه کردن MCP Server</h3>   
+                <p>
+                    در بخش Customize، بر روی دکمه New MCP Server کلیک کنید.
+                </p>
+            </>
+        )
+    },
+    {
+        step: "۳",
+        content: (
+            <>
+                <h3>تنظیم Liara MCP</h3>   
+                <p>
+                    در تب جدید باز شده، در آبجکت <Important>mcpServers</Important>، قطعه کد زیر را اضافه کنید:
+                </p>
+
+                <div className="h-4" />
+                    <div dir='ltr'>
+                    <Highlight className="bash">
+                        {`"liara": {
+      "url": "https://mcp.liara.ir/mcp",
+      "headers": {
+        "Authorization": "Bearer TOKEN"
+      }
+    }`}
+                    </Highlight>
+                    </div>
+                <div className="h-4" />
+
+                <p>
+                  طبق مستندات <a href="/references/api/about/#api-access-key" className="text-[#2196f3]">دریافت توکن API</a>، یک توکن API از حساب خود دریافت کرده و سپس جایگزین عبارت <Important>TOKEN</Important> در قطعه کد فوق کنید. 
+                </p>
+                <div className="h-4" />
+
+                <p>
+                  در صورتی که قصد دارید با استفاده از MCP لیارا، فقط به سرویس‌های خاصی از لیارا دسترسی داشته باشید، 
+                  می‌توانید با کلیک بر روی MCP لیارا، گزینه‌های مورد نیاز خود را روشن گذاشته و سایر آن‌ها را، خاموش کنید. 
+                </p>
+
+            </>
+        )
+    },
+]}
+
+/>
+
+<div className="h-4" />
+
+<p>
+پس از انجام کارهای فوق، می‌توانید از MCP لیارا برای مدیریت حساب و سرویس‌های خود در لیارا، استفاده کنید. 
+</p>
+
+
+
+</Layout>
