@@ -11993,15 +11993,15 @@ export default {
         )
       },
       {
-        title: "Codex",
+        title: "ChatGPT Desktop",
         icon: <IconContainer alt="https://media.liara.ir/logos/ai/openai-light.svg" />,
-        link: "/references/mcp/codex/"
+        link: "/references/mcp/chatgpt-desktop/"
       },
-      // {
-      //   title: "Claude",
-      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/claude.svg" />,
-      //   link: "/references/mcp/claude/"
-      // },
+      {
+        title: "Claude",
+        icon: <IconContainer alt="https://media.liara.ir/logos/ai/claude.svg" />,
+        link: "/references/mcp/claude/"
+      },
       {
         title: "Grok Build",
         icon: <IconContainer alt="https://media.liara.ir/logos/ai/grok-x-ai.svg" />,

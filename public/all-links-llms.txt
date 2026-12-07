@@ -39,6 +39,8 @@
 - [آی‌پی ثابت](https://docs.liara.ir/llms/paas/details/static-ip.md)
 - [آی‌پی سرور مجازی ابری](https://docs.liara.ir/llms/iaas/details/ip.md)
 - [ابزار OpenSSH](https://docs.liara.ir/llms/iaas/details/openssh-package.md)
+- [اتصال Claude به Liara MCP](https://docs.liara.ir/llms/references/mcp/claude.md)
+- [اتصال Codex به Liara MCP](https://docs.liara.ir/llms/references/mcp/chatgpt-desktop.md)
 - [اتصال Codex به Liara MCP](https://docs.liara.ir/llms/references/mcp/codex.md)
 - [اتصال Grok Build به Liara MCP](https://docs.liara.ir/llms/references/mcp/grok-build.md)
 - [اتصال به Headless Chrome با Playwright در NodeJS](https://docs.liara.ir/llms/one-click-apps/headless-chrome/how-tos/connect-by-nodejs-and-playwright.md)

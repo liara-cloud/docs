@@ -1,0 +1,122 @@
+import Layout from "@/components/Layout";
+import Button from "@/components/Common/button";
+import Section from "@/components/Common/section";
+import Alert from "@/components/Common/alert";
+import Tabs from "@/components/Common/tab";
+import Step from "@/components/Common/step";
+import Card from "@/components/Common/card";
+import Important from "@/components/Common/important";
+import Highlight from "@/components/Common/highlight";
+import Link from "next/link";
+import PlatformIcon from "@/components/Common/icons";
+
+import {
+  GoContainer,
+  GoDatabase,
+  GoRocket,
+  GoServer,
+  GoMail,
+  GoGlobe,
+  GoArrowLeft,
+} from "react-icons/go";
+
+import Head from "next/head";
+
+<Layout>
+<Head>
+<title>مستندات اتصال Claude به Liara MCD - لیارا</title>
+<meta property="og:title" content="مستندات خدمات رایانش ابری لیارا" />
+<meta property="og:description" content="مستندات مربوط به اتصال Claude به Liara MCP"  />
+</Head>
+
+# اتصال Claude به Liara MCP
+<hr className="mb-2" />
+
+<video
+    src="https://media.liara.ir/mcp/claude/claude-mcp.mp4"
+    controls="controls"
+    className="block w-full"
+    width="100%"
+/>
+<div className="h-4" />
+
+برای اتصال Claude به Liara MCP، تنها کافیست تا گام‌های زیر را طی کنید:
+
+
+<Step  steps={[
+    {
+        step: "۱",
+        content: (
+            <>
+                <h3>ورود به بخش Plugins</h3>   
+                <p>
+                    در Claude، وارد قسمت Plugins شوید.
+                </p>
+            </>
+        )
+    },
+    {
+        step: "۲",
+        content: (
+            <>
+                <h3>اضافه کردن MCP Server</h3>   
+                <p>
+                    در بخش Plugins، بر روی دکمه Add و سپس دکمه Add custom connector کلیک کنید.
+                </p>
+            </>
+        )
+    },
+    {
+        step: "۳",
+        content: (
+            <>
+                <h3>تنظیم Liara MCP</h3>   
+                <p>
+                    در کارت جدید باز شده، در قسمت Server URL، لینک زیر را قرار دهید:
+                </p>
+
+                <div className="h-4" />
+                    <div dir='ltr'>
+                    <Highlight className="bash">
+                        {`https://mcp.liara.ir/mcp`}
+                    </Highlight>
+                    </div>
+                <div className="h-4" />
+
+                <p>
+                    سپس بر روی گزینه Continue کلیک کنید. در ادامه، در قسمت Sign-in method، گزینه API Key را انتخاب کنید.
+                </p>
+                <div className="h-4" />
+
+
+                <p>
+                  طبق مستندات <a href="/references/api/about/#api-access-key" className="text-[#2196f3]">دریافت توکن API</a>، یک توکن API از حساب خود دریافت کرده و سپس در بخش API key قرار دهید. 
+                </p>
+                <div className="h-4" />
+
+                <p>
+                  در صورتی که قصد دارید با استفاده از MCP لیارا، فقط به سرویس‌های خاصی از لیارا دسترسی داشته باشید، 
+                  می‌توانید در بخش Other options بر روی گزینه Add extra header کلیک کنید و اسم سرویس‌های مدنظرتان را با Headers با key به مقدار <Important>X-Mcp-Toolsets</Important> تنظیم کنید. به عنوان مثال، اگر فقط قصد دارید به سرویس پلتفرم و دیتابیس دسترسی داشته باشید، در بخش value کافیست تا مقدار paas,dbaas را بنویسید. 
+                </p>
+                <div className="h-4" />
+                <p>
+                    در نهایت، کافیست تا بر روی Add کلیک کرده تا MCP لیارا ذخیره شود.
+                </p>
+
+
+            </>
+        )
+    },
+]}
+
+/>
+
+<div className="h-4" />
+
+<p>
+پس از انجام کارهای فوق، می‌توانید از MCP لیارا برای مدیریت حساب و سرویس‌های خود در لیارا، استفاده کنید. 
+</p>
+
+
+
+</Layout>
