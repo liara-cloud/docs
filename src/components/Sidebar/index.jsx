@@ -105,7 +105,7 @@ const Sidebar = ({ setShowSidebar, showSidebar }) => {
                   return (
                     <Link href={item.link}>
                       <li
-                        className={`flex mt-3  pr-2 items-center gap-3 ${
+                        className={`flex mt-3  pr-2 items-center gap-3 hover:text-[#2196f3] ${
                           isActive &&
                           "text-[#2196f3] border-r-2 border-[#2196f3]"
                         }`}

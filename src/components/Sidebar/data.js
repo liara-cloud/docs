@@ -1,6 +1,5 @@
 import React, { Fragment } from "react";
 import { VscMcp } from "react-icons/vsc";
-import { FaRobot } from "react-icons/fa";
 
 import {
   GoFileDirectory,
@@ -179,7 +178,7 @@ export default {
       badge: "ارجاعات"
     },
     {
-      title: "Liara MCP",
+      title: "Liara MCP & Skills",
       icon: <VscMcp />,
       link: "/references/mcp/about"
     },
@@ -187,11 +186,6 @@ export default {
       title: "Liara CLI",
       icon: <GoTerminal />,
       link: "/references/cli/about"
-    },
-    {
-      title: "Agent Liara Skills",
-      icon: <FaRobot />,
-      link: "/references/agent-skills/about"
     },
     {
       title: "Liara API",
@@ -11975,7 +11969,7 @@ export default {
         badge: (
           <div className="flex items-center gap-2">
             <VscMcp />
-          Liara MCP 
+          Liara MCP & Skills 
           </div>
         )
       },
@@ -11988,6 +11982,11 @@ export default {
         title: "Liara MCP چیست؟",
         icon: <GoInfo />,
         link: "/references/mcp/about"
+      },
+      {
+        title: "کار با اسکیل‌ها",
+        icon: <GoInfo />,
+        link: "/references/agent-skills/about"
       },
       {
         hr: true
@@ -12015,51 +12014,9 @@ export default {
         link: "/references/mcp/grok-build/"
       },
     ],
-    'agent-skills': [
-      {
-        badge: (
-          <div className="flex items-center gap-2">
-            <FaRobot />
-          اسکیل‌های لیارا
-          </div>
-        )
-      },
-      {
-        title: "برگشت به خانه",
-        icon: <GoArrowRight />,
-        link: "/"
-      },
-      {
-        title: "کار با اسکیل‌ها",
-        icon: <GoInfo />,
-        link: "/references/agent-skills/about"
-      },
-      // {
-      //   hr: true
-      // },
-      // {
-      //   badge: (
-      //     <div className="flex items-center gap-2">
-      //        نحوه اتصال MCP
-      //     </div>
-      //   )
-      // },
-      // {
-      //   title: "ChatGPT Desktop",
-      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/openai-light.svg" />,
-      //   link: "/references/mcp/chatgpt-desktop/"
-      // },
-      // {
-      //   title: "Claude",
-      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/claude.svg" />,
-      //   link: "/references/mcp/claude/"
-      // },
-      // {
-      //   title: "Grok Build",
-      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/grok-x-ai.svg" />,
-      //   link: "/references/mcp/grok-build/"
-      // },
-    ],
+    get 'agent-skills'() {
+      return this.mcp;
+    },
 
     'console': [
       {

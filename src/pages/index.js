@@ -406,7 +406,7 @@ const REFERENCES = [
     link: "/mirrors/about"
   },
   {
-    title: "Agent Liara Skills",
+    title: "Liara Agent Skill",
     icon: <FaRobot />,
     desc:
       "آشنایی با اسکیل‌های لیارا برای کار کردن Agentها با لیارا",
