@@ -1,0 +1,203 @@
+.banner {
+  --trace: #488bad;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border: 1px solid #294c69;
+  border-radius: 0.75rem;
+  color: #f5faff;
+  background: radial-gradient(ellipse at 18% 55%, #123951 0%, transparent 52%),
+    linear-gradient(110deg, #0d2339, #101d32 74%, #14253c);
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#8edaff55 0.8px, transparent 1px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(90deg, black, transparent 76%);
+}
+
+.copy {
+  flex: 1.2 1 19rem;
+}
+
+.protocol, .diagram {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.protocol {
+  display: inline-block;
+  color: #8adcf4;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.copy h2 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.copy p {
+  color: #c6d6e5;
+  line-height: 1.95;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: #d3f3ff;
+  color: #0c2e43;
+  font-weight: 700;
+}
+
+.link:hover {
+  background: white;
+}
+
+.link:focus-visible {
+  outline: 2px solid #8adcf4;
+  outline-offset: 4px;
+}
+
+.diagram {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.circuit {
+  display: flex;
+  align-items: center;
+  width: min(100%, 19rem);
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 5.75rem;
+  height: 5.75rem;
+  border: 1px solid #75c4e6;
+  border-radius: 1rem;
+  color: #deffff;
+  background: linear-gradient(145deg, #2d5a78, #10243b 80%);
+  box-shadow: inset 0 0 0 4px #163348, inset 0 0 0 5px #47738a,
+    0 0 32px #42caff28;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+
+.chip::before, .chip::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #5c8da3 0 3px, transparent 3px 8px);
+}
+
+.chip::before { bottom: 100%; }
+.chip::after { top: 100%; }
+
+.services {
+  --wire: clamp(0.75rem, 2.5vw, 2.25rem);
+  position: relative;
+  flex: 1;
+  display: grid;
+  gap: 0.8rem;
+  padding-left: calc(2 * var(--wire));
+}
+
+.services span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.7rem;
+  border: 1px solid #39617b;
+  border-radius: 0.45rem;
+  background: #122c41;
+  color: #d6e8f4;
+  font-size: 0.75rem;
+}
+
+.services svg { color: #86daf6; }
+
+.services span::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: var(--wire);
+  height: calc(2.25rem + 0.8rem);
+  border: 0 solid var(--trace);
+}
+
+.services span:first-child::before {
+  border-width: 1px 0 0 1px;
+  border-top-left-radius: 0.6rem;
+}
+
+.services span:nth-child(2)::before {
+  width: calc(2 * var(--wire));
+  height: 0;
+  border-top-width: 1px;
+}
+
+.services span:last-child::before {
+  top: auto;
+  bottom: 50%;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 0.6rem;
+}
+
+.services span::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #92e4ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner:hover .services span::after,
+  .banner:focus-within .services span::after {
+    animation: signal 850ms ease-out;
+  }
+
+  .banner .services span:nth-child(2)::after { animation-delay: 100ms; }
+  .banner .services span:last-child::after { animation-delay: 200ms; }
+
+  @keyframes signal {
+    45% { box-shadow: 0 0 0 4px #80dcff33, 0 0 12px #80dcff; }
+  }
+}
+
+.endpoint {
+  color: #a4c6db;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
