@@ -24,6 +24,7 @@ import {
 import Card from "@/components/Common/card";
 
 import { BsStars } from "react-icons/bs";
+import { FaRobot } from "react-icons/fa";
 
 
 const GETTING_START_DATA = [
@@ -403,6 +404,13 @@ const REFERENCES = [
     desc:
       "آشنایی با تیم‌ها در لیارا برای کار کردن بر روی یک پروژه تیمی و گروهی",
     link: "/mirrors/about"
+  },
+  {
+    title: "Agent Liara Skills",
+    icon: <FaRobot />,
+    desc:
+      "آشنایی با اسکیل‌های لیارا برای کار کردن Agentها با لیارا",
+    link: "/references/agent-skills/about"
   }
 
 ];

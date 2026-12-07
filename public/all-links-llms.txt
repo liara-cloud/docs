@@ -455,6 +455,7 @@
 - [استقرار سریع برنامه‌های Vue](https://docs.liara.ir/llms/paas/vue/quick-start.md)
 - [استقرار فایل‌های DLL در برنامه‌های NET.](https://docs.liara.ir/llms/paas/dotnet/how-tos/deploy-dll-files.md)
 - [استقرار پوشه Solution در برنامه‌های NET.](https://docs.liara.ir/llms/paas/dotnet/how-tos/deploy-solution-directory.md)
+- [اسکیل‌های لیارا برای Agentها](https://docs.liara.ir/llms/references/agent-skills/about.md)
 - [اشتراک‌گذاری فایل از باکت](https://docs.liara.ir/llms/object-storage/how-tos/share-file.md)
 - [اضافه کردن Human-in-the-Loop به NextJS در AI](https://docs.liara.ir/llms/ai/cookbook/nextjs/human-in-the-loop.md)
 - [اضافه کردن URL Signature](https://docs.liara.ir/llms/one-click-apps/imgproxy/how-tos/add-url-signature.md)

@@ -1,5 +1,7 @@
 import React, { Fragment } from "react";
 import { VscMcp } from "react-icons/vsc";
+import { FaRobot } from "react-icons/fa";
+
 import {
   GoFileDirectory,
   GoHome,
@@ -185,6 +187,11 @@ export default {
       title: "Liara CLI",
       icon: <GoTerminal />,
       link: "/references/cli/about"
+    },
+    {
+      title: "Agent Liara Skills",
+      icon: <FaRobot />,
+      link: "/references/agent-skills/about"
     },
     {
       title: "Liara API",
@@ -12007,6 +12014,51 @@ export default {
         icon: <IconContainer alt="https://media.liara.ir/logos/ai/grok-x-ai.svg" />,
         link: "/references/mcp/grok-build/"
       },
+    ],
+    'agent-skills': [
+      {
+        badge: (
+          <div className="flex items-center gap-2">
+            <FaRobot />
+          اسکیل‌های لیارا
+          </div>
+        )
+      },
+      {
+        title: "برگشت به خانه",
+        icon: <GoArrowRight />,
+        link: "/"
+      },
+      {
+        title: "کار با اسکیل‌ها",
+        icon: <GoInfo />,
+        link: "/references/agent-skills/about"
+      },
+      // {
+      //   hr: true
+      // },
+      // {
+      //   badge: (
+      //     <div className="flex items-center gap-2">
+      //        نحوه اتصال MCP
+      //     </div>
+      //   )
+      // },
+      // {
+      //   title: "ChatGPT Desktop",
+      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/openai-light.svg" />,
+      //   link: "/references/mcp/chatgpt-desktop/"
+      // },
+      // {
+      //   title: "Claude",
+      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/claude.svg" />,
+      //   link: "/references/mcp/claude/"
+      // },
+      // {
+      //   title: "Grok Build",
+      //   icon: <IconContainer alt="https://media.liara.ir/logos/ai/grok-x-ai.svg" />,
+      //   link: "/references/mcp/grok-build/"
+      // },
     ],
 
     'console': [
